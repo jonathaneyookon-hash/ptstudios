@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTSTUDIOS — Professional Event Livestreaming, Abuja & Nationwide</title>
+<meta name="description" content="PTStudios provides professional livestreaming coverage for corporate, social, and religious events. Based in Abuja, available nationwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #000000;
+    --panel: #121212;
+    --panel-2: #171717;
+    --line: #2B2620;
+    --text: #F3EFE6;
+    --muted: #93897A;
+    --gold: #D4AF37;
+    --gold-bright: #F0C64E;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(0,0,0,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 24px;
+  }
+
+  .logo{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.3rem;
+    letter-spacing:0.5px;
+  }
+
+  .logo span{ color:var(--gold); }
+
+  .nav-links{
+    display:flex;
+    gap:32px;
+    font-size:0.9rem;
+    color:var(--muted);
+  }
+
+  .nav-links a:hover{ color:var(--text); }
+
+  .nav-cta{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.5px;
+    padding:9px 16px;
+    border:1px solid var(--gold);
+    border-radius:999px;
+    color:var(--gold);
+  }
+
+  .nav-cta:hover{ background:var(--gold); color:#000; }
+
+  .menu-btn{
+    display:none;
+    background:none;
+    border:1px solid var(--line);
+    border-radius:8px;
+    color:var(--text);
+    padding:8px 10px;
+    font-size:1rem;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:64px 0 40px; }
+
+  .frame{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(240,198,78,0.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(212,175,55,0.12), transparent 45%),
+      var(--panel);
+    padding:56px 40px;
+    overflow:hidden;
+  }
+
+  .frame::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px);
+    pointer-events:none;
+  }
+
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:2px;
+    background:rgba(212,175,55,0.12);
+    color:var(--gold);
+    border:1px solid rgba(212,175,55,0.4);
+    padding:6px 12px;
+    border-radius:6px;
+    margin-bottom:24px;
+  }
+
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.2rem, 5.6vw, 4.2rem);
+    line-height:1.05;
+    letter-spacing:-1px;
+    max-width:760px;
+  }
+
+  h1 .accent{ color:var(--gold-bright); }
+
+  .hero-sub{
+    margin-top:20px;
+    max-width:540px;
+    color:var(--muted);
+    font-size:1.05rem;
+  }
+
+  .hero-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    margin-top:36px;
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+  }
+
+  .hero-meta div span{
+    display:block;
+    color:var(--muted);
+    font-size:0.7rem;
+    letter-spacing:1px;
+    margin-bottom:4px;
+  }
+
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    margin-top:40px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:0.9rem;
+    padding:13px 24px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+
+  .btn-primary{
+    background:var(--gold);
+    color:#000000;
+    border:1px solid var(--gold);
+  }
+
+  .btn-primary:hover{ background:var(--gold-bright); border-color:var(--gold-bright); }
+
+  .btn-ghost{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--line);
+  }
+
+  .btn-ghost:hover{ border-color:var(--gold); color:var(--gold); }
+
+  /* ---------- TICKER ---------- */
+  .ticker{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--panel-2);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:12px 0;
+  }
+
+  .ticker-track{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:0.8rem;
+    letter-spacing:0.5px;
+    color:var(--muted);
+    animation:scroll 30s linear infinite;
+  }
+
+  .ticker-track span{ color:var(--gold); margin:0 10px; }
+
+  @keyframes scroll{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:80px 0; }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    letter-spacing:2px;
+    color:var(--gold);
+    margin-bottom:10px;
+  }
+
+  .section-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.6rem, 3.5vw, 2.4rem);
+    margin-bottom:16px;
+  }
+
+  .section-sub{
+    color:var(--muted);
+    max-width:560px;
+    margin-bottom:44px;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:28px;
+    transition:transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+  }
+
+  .card .num{
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+    color:var(--gold);
+    letter-spacing:1px;
+    margin-bottom:18px;
+  }
+
+  .card h3{
+    font-family:var(--font-display);
+    font-size:1.2rem;
+    margin-bottom:10px;
+  }
+
+  .card p{
+    color:var(--muted);
+    font-size:0.92rem;
+  }
+
+  /* ---------- COVERAGE ---------- */
+  .coverage{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:20px;
+    align-items:stretch;
+  }
+
+  .coverage-main{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:36px;
+  }
+
+  .coverage-main h3{
+    font-family:var(--font-display);
+    font-size:1.3rem;
+    margin-bottom:14px;
+  }
+
+  .coverage-main p{
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+
+  .coverage-stats{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .stat{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+
+  .stat .big{
+    font-family:var(--font-display);
+    font-size:1.6rem;
+    color:var(--gold-bright);
+  }
+
+  .stat .label{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    color:var(--muted);
+    letter-spacing:1px;
+    margin-top:6px;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+
+  .step{
+    border-top:2px solid var(--gold);
+    padding-top:20px;
+  }
+
+  .step .step-num{
+    font-family:var(--font-mono);
+    color:var(--gold);
+    font-size:0.8rem;
+    letter-spacing:1px;
+    margin-bottom:10px;
+  }
+
+  .step h3{
+    font-family:var(--font-display);
+    font-size:1.1rem;
+    margin-bottom:8px;
+  }
+
+  .step p{
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-frame{
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(212,175,55,0.10), transparent 45%),
+      var(--panel);
+    padding:48px 40px;
+  }
+
+  .contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:16px;
+    margin-top:32px;
+  }
+
+  .contact-btn{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    transition:border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  }
+
+  .contact-btn:hover{
+    border-color:var(--gold);
+    background:rgba(212,175,55,0.06);
+    transform:translateY(-3px);
+  }
+
+  .contact-btn .icon{
+    flex-shrink:0;
+    width:44px;
+    height:44px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(212,175,55,0.12);
+    color:var(--gold);
+  }
+
+  .contact-btn .icon svg{ width:22px; height:22px; }
+
+  .contact-btn .text{ display:flex; flex-direction:column; gap:2px; }
+
+  .contact-btn .label{
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    letter-spacing:1.5px;
+    color:var(--gold);
+  }
+
+  .contact-btn .value{
+    font-family:var(--font-display);
+    font-size:1rem;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:56px 0 40px;
+  }
+
+  .footer-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:32px;
+    margin-bottom:40px;
+  }
+
+  .footer-bottom{
+    color:var(--muted);
+    font-size:0.8rem;
+    font-family:var(--font-mono);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .services-grid{ grid-template-columns:1fr; }
+    .coverage{ grid-template-columns:1fr; }
+    .steps{ grid-template-columns:1fr; }
+    .contact-grid{ grid-template-columns:1fr; }
+  }
+
+  @media (max-width:700px){
+    .contact-btn{ padding:16px; }
+  }
+
+  @media (max-width:700px){
+    .nav-links{ display:none; }
+    .menu-btn{ display:block; }
+    .nav-cta{ display:none; }
+    .frame{ padding:36px 22px; }
+    .hero-meta{ gap:20px; }
+    .contact-frame{ padding:32px 24px; }
+    .footer-top{ flex-direction:column; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <div class="logo">PT<span>STUDIOS</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://wa.me/2348105277435" class="nav-cta" target="_blank" rel="noopener">WHATSAPP US →</a>
+    <button class="menu-btn" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="frame">
+        <div class="tag">● PROFESSIONAL EVENT LIVESTREAMING</div>
+        <h1>Your event, <span class="accent">live</span> to every seat that isn't in the room.</h1>
+        <p class="hero-sub">PTStudios delivers professional livestream coverage for corporate functions, social celebrations, and religious services — so no one on the guest list has to miss it.</p>
+
+        <div class="hero-meta">
+          <div><span>BASED IN</span>Abuja, FCT</div>
+          <div><span>BOOKINGS</span>Nationwide</div>
+          <div><span>EVENT TYPES</span>Corporate · Social · Religious</div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="tel:+2348105277435" class="btn btn-primary">Call to Book</a>
+          <a href="https://wa.me/2348105277435" class="btn btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      CORPORATE SUMMITS <span>»</span> WEDDING CEREMONIES <span>»</span> CHURCH SERVICES & CRUSADES <span>»</span> PRODUCT LAUNCHES <span>»</span> BURIALS & MEMORIALS <span>»</span> CONFERENCES <span>»</span>
+      CORPORATE SUMMITS <span>»</span> WEDDING CEREMONIES <span>»</span> CHURCH SERVICES & CRUSADES <span>»</span> PRODUCT LAUNCHES <span>»</span> BURIALS & MEMORIALS <span>»</span> CONFERENCES <span>»</span>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow">WHAT I COVER</div>
+      <h2 class="section-title">Services</h2>
+      <p class="section-sub">One-person, full-service livestream coverage — camera, audio, and stable broadcast, tailored to the kind of event you're hosting.</p>
+      <div class="services-grid">
+        <div class="card">
+          <div class="num">01 — CORPORATE</div>
+          <h3>Corporate Events</h3>
+          <p>Conferences, product launches, AGMs, and internal town halls streamed cleanly for remote stakeholders, press, and shareholders.</p>
+        </div>
+        <div class="card">
+          <div class="num">02 — SOCIAL</div>
+          <h3>Social Events</h3>
+          <p>Weddings, birthdays, anniversaries, and family celebrations — streamed so relatives abroad or unable to travel still feel present.</p>
+        </div>
+        <div class="card">
+          <div class="num">03 — RELIGIOUS</div>
+          <h3>Religious Events</h3>
+          <p>Church services, crusades, dedications, and ministry programs streamed reliably to congregations watching from home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coverage">
+    <div class="wrap">
+      <div class="eyebrow">WHERE I WORK</div>
+      <h2 class="section-title">Coverage area</h2>
+      <p class="section-sub">Based in Abuja and available for bookings across Nigeria.</p>
+      <div class="coverage">
+        <div class="coverage-main">
+          <h3>Abuja — always available</h3>
+          <p>Full livestream coverage anywhere within Abuja and the FCT, with no additional logistics required.</p>
+          <h3 style="margin-top:24px;">Nationwide — by arrangement</h3>
+          <p>Available to travel to any state in Nigeria for your event, provided accommodation and transportation are arranged as part of the booking.</p>
+        </div>
+        <div class="coverage-stats">
+          <div class="stat">
+            <div class="big">FCT, Abuja</div>
+            <div class="label">HOME BASE — NO TRAVEL COST</div>
+          </div>
+          <div class="stat">
+            <div class="big">All 36 States</div>
+            <div class="label">NATIONWIDE — TRAVEL & STAY ARRANGED BY CLIENT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="eyebrow">THE PROCESS</div>
+      <h2 class="section-title">How booking works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <h3>Reach out</h3>
+          <p>Call, email, or WhatsApp with your event date, location, and what kind of coverage you need.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <h3>Confirm the plan</h3>
+          <p>We agree on platform (YouTube, Facebook, Zoom, etc.), coverage details, and — for travel bookings — accommodation and transport arrangements.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <h3>Go live</h3>
+          <p>On the day, I arrive early, set up, test the stream, and broadcast your event start to finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-frame">
+        <div class="eyebrow">GET IN TOUCH</div>
+        <h2 class="section-title" style="margin-bottom:6px;">Let's stream your event</h2>
+        <p class="section-sub" style="margin-bottom:0;">Reach out directly — no forms, no waiting on a reply. Fastest response is WhatsApp or call.</p>
+
+        <div class="contact-grid">
+          <a href="tel:+2348105277435" class="contact-btn" aria-label="Call PTStudios">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span class="text">
+              <span class="label">CALL</span>
+              <span class="value">+234 810 527 5435</span>
+            </span>
+          </a>
+          <a href="https://wa.me/2348105277435" class="contact-btn" aria-label="Message PTStudios on WhatsApp" target="_blank" rel="noopener">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.148.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.478 2 12c0 1.87.507 3.68 1.462 5.264L2 22l4.897-1.436A9.945 9.945 0 0 0 12.001 22C17.523 22 22 17.523 22 12S17.523 2 12.001 2zm0 18.222a8.2 8.2 0 0 1-4.29-1.207l-.308-.183-3.19.936.95-3.15-.201-.323A8.207 8.207 0 0 1 3.778 12c0-4.535 3.688-8.222 8.223-8.222 4.535 0 8.222 3.687 8.222 8.222 0 4.535-3.687 8.222-8.222 8.222z"/></svg>
+            </span>
+            <span class="text">
+              <span class="label">WHATSAPP</span>
+              <span class="value">+234 810 527 5435</span>
+            </span>
+          </a>
+          <a href="mailto:jonathaneyookon1@gmail.com" class="contact-btn" aria-label="Email PTStudios">
+            <span class="icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6c0-1.1-.9-2-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6z"/><path d="m22 6-10 7L2 6"/></svg>
+            </span>
+            <span class="text">
+              <span class="label">EMAIL</span>
+              <span class="value">jonathaneyookon1@gmail.com</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="logo">PT<span>STUDIOS</span></div>
+        <p style="color:var(--muted); font-size:0.85rem; margin-top:10px; max-width:320px;">Professional event livestreaming, based in Abuja, available nationwide.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 PTStudios. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu placeholder — wire this up to show/hide .nav-links on small screens.
+  document.querySelector('.menu-btn').addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    const visible = links.style.display === 'flex';
+    links.style.display = visible ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '64px';
+    links.style.right = '24px';
+    links.style.background = '#121212';
+    links.style.border = '1px solid #2B2620';
+    links.style.borderRadius = '10px';
+    links.style.padding = '16px 20px';
+    links.style.gap = '14px';
+  });
+</script>
+
+</body>
+</html>
