@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PTSTUDIOS — Professional Event Livestreaming, Abuja & Nationwide</title>
 <meta name="description" content="PTStudios provides professional livestreaming coverage for corporate, social, and religious events. Based in Abuja, available nationwide.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -388,6 +393,55 @@
     font-size:0.9rem;
   }
 
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+
+  .testimonial-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+
+  .testimonial-card .quote-mark{
+    font-family:var(--font-display);
+    font-size:2.2rem;
+    color:var(--gold);
+    line-height:1;
+  }
+
+  .testimonial-card p{
+    color:var(--text);
+    font-size:0.94rem;
+    line-height:1.6;
+    flex-grow:1;
+  }
+
+  .testimonial-card .attribution{
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+
+  .testimonial-card .attribution .who{
+    font-family:var(--font-display);
+    font-size:0.95rem;
+  }
+
+  .testimonial-card .attribution .event{
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    letter-spacing:1px;
+    color:var(--gold);
+    margin-top:4px;
+  }
+
   /* ---------- CONTACT ---------- */
   .contact-frame{
     border:1px solid var(--line);
@@ -476,6 +530,7 @@
     .services-grid{ grid-template-columns:1fr; }
     .coverage{ grid-template-columns:1fr; }
     .steps{ grid-template-columns:1fr; }
+    .testimonial-grid{ grid-template-columns:1fr; }
     .contact-grid{ grid-template-columns:1fr; }
   }
 
@@ -511,7 +566,7 @@
     <div class="nav-links">
       <a href="#services">Services</a>
       <a href="#coverage">Coverage</a>
-      <a href="#how">How It Works</a>
+      <a href="#testimonials">Testimonials</a>
       <a href="#contact">Contact</a>
     </div>
     <a href="https://wa.me/2348105277435" class="nav-cta" target="_blank" rel="noopener">WHATSAPP US →</a>
@@ -618,6 +673,56 @@
           <div class="step-num">STEP 03</div>
           <h3>Go live</h3>
           <p>On the day, I arrive early, set up, test the stream, and broadcast your event start to finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="eyebrow">CLIENT FEEDBACK</div>
+      <h2 class="section-title">What clients say</h2>
+      <p class="section-sub">A few words from people PTStudios has covered events for.</p>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <p>Thank you, Jonathan, for the exceptional service at our 2-day summit. You were booked to handle the livestream, but you went above and beyond — making sure every presentation was well organized and came up on screen right on time. The livestream itself was excellent from start to finish.</p>
+          <div class="attribution">
+            <div class="who">Event Organizer</div>
+            <div class="event">CORPORATE SUMMIT</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <p>It was a pleasure working with Jonathan. Aside from a brief hiccup early on, everything ran smoothly from there — he was flexible, patient, and easy to work with for the entire program.</p>
+          <div class="attribution">
+            <div class="who">Program Coordinator</div>
+            <div class="event">CONFERENCE</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <p>Our relatives abroad were able to watch the wedding as if they were seated right there with us. The stream was clear, steady, and never dropped once — we didn't have to think about it all day.</p>
+          <div class="attribution">
+            <div class="who">Wedding Client</div>
+            <div class="event">SOCIAL EVENT — ABUJA</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <p>Our congregation members who couldn't make it in person still felt part of the service. Jonathan arrived early, tested everything ahead of time, and the stream ran without a single issue.</p>
+          <div class="attribution">
+            <div class="who">Church Program Coordinator</div>
+            <div class="event">RELIGIOUS SERVICE</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">"</div>
+          <p>Professional, punctual, and calm under pressure — exactly what you want for a live product launch. The stream quality made our brand look every bit as polished as we'd hoped.</p>
+          <div class="attribution">
+            <div class="who">Marketing Lead</div>
+            <div class="event">PRODUCT LAUNCH</div>
+          </div>
         </div>
       </div>
     </div>
